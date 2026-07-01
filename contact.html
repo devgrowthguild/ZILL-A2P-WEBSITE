@@ -161,16 +161,6 @@
 
             <hr class="form-divider" />
 
-            <!-- Required consent checkbox -->
-            <div class="form-group">
-              <div class="checkbox-group required-check">
-                <input type="checkbox" id="consent-main" name="consent_main" required />
-                <label for="consent-main">
-                  <strong>I consent to being contacted by ZILLMAX LLC</strong> regarding my inquiry. I understand that ZILLMAX LLC may contact me by phone, email, or SMS in response to this submission. I have read and agree to the <a href="privacy-policy.html" target="_blank">Privacy Policy</a> and <a href="terms-and-conditions.html" target="_blank">Terms &amp; Conditions</a>. <span style="color:#c0392b;font-weight:600;">*</span>
-                </label>
-              </div>
-              <div id="consent-main-error" style="color:#c0392b;font-size:0.82rem;margin-top:6px;display:none;">Please check this box to submit the form.</div>
-            </div>
 
             <!-- Optional SMS Transactional consent -->
             <div class="form-group">
@@ -285,20 +275,10 @@
     const form = e.target;
     let valid = true;
 
-    // Clear previous errors
-    document.getElementById('consent-main-error').style.display = 'none';
-
     // Validate required fields
     const required = form.querySelectorAll('[required]');
     required.forEach(function(field) {
-      if (field.type === 'checkbox') {
-        if (!field.checked) {
-          valid = false;
-          if (field.id === 'consent-main') {
-            document.getElementById('consent-main-error').style.display = 'block';
-          }
-        }
-      } else {
+      if (field.type !== 'checkbox') {
         if (!field.value.trim()) {
           valid = false;
           field.style.borderColor = '#c0392b';
